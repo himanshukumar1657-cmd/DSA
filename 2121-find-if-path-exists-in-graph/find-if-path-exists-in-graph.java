@@ -1,12 +1,13 @@
 import java.util.*;
 
 class Solution {
-    public void bfs(ArrayList<ArrayList<Integer>>adj,int source,boolean[] vis){
+    public boolean bfs(ArrayList<ArrayList<Integer>>adj,int source,boolean[] vis,int destination){
         Queue<Integer> q=new LinkedList<>();
         q.add(source);
         vis[source]=true;
         while(!q.isEmpty()){
             int node=q.poll();
+            if(node==destination) return true;
             for(int j:adj.get(node)){
                 if(vis[j]==false){
                     vis[j]=true;
@@ -14,6 +15,7 @@ class Solution {
                 }
             }
         }
+        return false;
         
     }
     public boolean validPath(int n, int[][] edges, int source, int destination) {
@@ -29,13 +31,13 @@ class Solution {
             adj.get(v).add(u);
             
         }
-        bfs(adj,source,vis);
-        if(vis[destination]==true){
+        return bfs(adj,source,vis,destination);
+       /* if(vis[destination]==true){
             return true;
         }
         else{
             return false;
-        }
+        } */
        
     }
 }
