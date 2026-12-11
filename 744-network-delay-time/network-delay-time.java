@@ -44,10 +44,12 @@ class Solution {
         }
         int max=Integer.MIN_VALUE;
         for(int i=1 ;i<=n;i++){
+            if(ans[i]==Integer.MAX_VALUE){
+                return -1;
+            }
             max=Math.max(max,ans[i]);     
         }
-        if(max==Integer.MAX_VALUE) return -1;
-        else return max;
+         return max;
         
     }
 }
